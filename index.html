@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FERRE — Maishiy Texnika Do'koni</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --dark: #1a1a1a;
+    --charcoal: #2d2d2d;
+    --brown: #8b6914;
+    --gold: #c9972e;
+    --gold-light: #f0d98a;
+    --rust: #c4501a;
+    --sage: #6b8c6e;
+    --text-mid: #6b6560;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: multiply;
+  }
+
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  body:hover .cursor { opacity: 1; }
+
+  /* MARQUEE TICKER */
+  .ticker {
+    background: var(--dark);
+    color: var(--gold-light);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 25s linear infinite;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .ticker-inner span { margin: 0 3rem; }
+  .ticker-dot { color: var(--gold); margin: 0 1rem; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,248,244,0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .logo em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  nav { display: flex; gap: 2.5rem; }
+
+  nav a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  nav a:hover { color: var(--dark); }
+  nav a:hover::after { width: 100%; }
+
+  .header-right { display: flex; align-items: center; gap: 16px; }
+
+  .icon-btn {
+    width: 42px; height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .icon-btn:hover { background: var(--cream); border-color: var(--gold); }
+  .icon-btn svg { width: 18px; height: 18px; stroke: var(--dark); fill: none; stroke-width: 1.5; }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 18px; height: 18px;
+    background: var(--rust);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .order-btn {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .order-btn:hover { background: var(--charcoal); transform: scale(0.98); }
+
+  /* HERO */
+  .hero {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 85vh;
+  }
+
+  .hero-left { position: relative; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .italic {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 15px 34px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-gold:hover { background: var(--brown); color: white; transform: translateY(-2px); }
+
+  .btn-text {
+    background: none;
+    border: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 15px 0;
+  }
+
+  .btn-text:hover { color: var(--gold); }
+
+  .arrow-circle {
+    width: 40px; height: 40px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .btn-text:hover .arrow-circle { background: var(--gold); border-color: var(--gold); color: white; }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--dark);
+    display: block;
+  }
+
+  .stat-l {
+    font-size: 12px;
+    color: var(--text-mid);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* HERO RIGHT — image collage */
+  .hero-right {
+    position: relative;
+    height: 560px;
+  }
+
+  .hero-img-main {
+    position: absolute;
+    right: 0; top: 0;
+    width: 340px; height: 420px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  .hero-img-main img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .hero-img-main:hover img { transform: scale(1.05); }
+
+  .hero-img-small {
+    position: absolute;
+    left: 0; bottom: 20px;
+    width: 220px; height: 260px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    border: 4px solid var(--warm-white);
+  }
+
+  .hero-img-small img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-float-badge {
+    position: absolute;
+    top: 100px; left: 20px;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+    animation: floatY 3s ease-in-out infinite;
+  }
+
+  .hero-float-badge2 {
+    position: absolute;
+    bottom: 140px; right: -20px;
+    background: var(--dark);
+    color: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 2;
+    animation: floatY 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+    white-space: nowrap;
+  }
+
+  .badge-icon {
+    width: 38px; height: 38px;
+    background: var(--gold-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .badge-title { font-size: 13px; font-weight: 600; }
+  .badge-sub { font-size: 11px; color: var(--text-mid); }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .view-all {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .view-all:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* CATEGORY STRIP */
+  .cat-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .cat-strip::-webkit-scrollbar { display: none; }
+
+  .cat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border: 1px solid transparent;
+    border-radius: 100px;
+    padding: 10px 20px 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+  }
+
+  .cat-pill.active, .cat-pill:hover {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+  }
+
+  .cat-pill-icon {
+    width: 32px; height: 32px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .cat-pill.active .cat-pill-icon, .cat-pill:hover .cat-pill-icon { background: rgba(255,255,255,0.15); }
+
+  /* PRODUCT GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .prod-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .prod-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  .prod-card-img {
+    height: 200px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prod-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .prod-card:hover .prod-card-img img { transform: scale(1.06); }
+
+  .prod-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .prod-tag.new { background: var(--sage); color: white; }
+  .prod-tag.sale { background: var(--rust); color: white; }
+  .prod-tag.top { background: var(--gold); color: var(--dark); }
+
+  .prod-wish {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    background: white;
+    border-radius: 50%;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .prod-card:hover .prod-wish { opacity: 1; }
+  .prod-wish svg { width: 14px; height: 14px; stroke: var(--dark); fill: none; stroke-width: 1.5; }
+
+  .prod-info { padding: 16px; }
+
+  .prod-brand {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 4px;
+  }
+
+  .prod-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .prod-stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+
+  .star { font-size: 11px; color: var(--gold); }
+  .prod-reviews { font-size: 11px; color: var(--text-mid); margin-left: 4px; }
+
+  .prod-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .prod-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .prod-old {
+    font-size: 12px;
+    color: var(--text-mid);
+    text-decoration: line-through;
+    display: block;
+    line-height: 1;
+  }
+
+  .add-btn {
+    width: 38px; height: 38px;
+    background: var(--dark);
+    border: none;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+
+  .add-btn:hover { background: var(--gold); }
+  .add-btn:active { transform: scale(0.9); }
+  .add-btn svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2; }
+
+  /* FEATURED BANNER */
+  .featured-banner {
+    background: var(--dark);
+    border-radius: 28px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    overflow: hidden;
+    position: relative;
+    margin: 0 2rem;
+  }
+
+  .featured-banner::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: 200px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,151,46,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .featured-tag {
+    display: inline-block;
+    background: rgba(201,151,46,0.15);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(201,151,46,0.2);
+  }
+
+  .featured-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .featured-banner p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .featured-img {
+    height: 320px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .featured-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .featured-discount {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 72px; height: 72px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .featured-discount span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .featured-discount span:last-child {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.07); }
+
+  .why-icon {
+    width: 60px; height: 60px;
+    margin: 0 auto 1.2rem;
+    background: var(--cream);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .why-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .why-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testi-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+  }
+
+  .testi-stars { font-size: 14px; color: var(--gold); margin-bottom: 1rem; }
+
+  .testi-text {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-size: 14px; font-weight: 600; }
+  .testi-loc { font-size: 12px; color: var(--text-mid); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 4rem;
+    text-align: center;
+    margin: 0 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: 'FERRE';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: 20px;
+    white-space: nowrap;
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .newsletter p {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .nl-form {
+    display: flex;
+    max-width: 460px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 100px;
+    padding: 6px 6px 6px 22px;
+    border: 1px solid var(--border);
+    gap: 8px;
+    align-items: center;
+  }
+
+  .nl-form input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    outline: none;
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .nl-form input::placeholder { color: var(--text-mid); }
+
+  .nl-form button {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .nl-form button:hover { background: var(--gold); color: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.8);
+    padding: 4rem 2rem 2rem;
+  }
+
+  .footer-inner { max-width: 1300px; margin: 0 auto; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-logo-area {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo-area em { color: var(--gold); font-style: normal; }
+
+  .footer-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .social-links { display: flex; gap: 10px; }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .social-link:hover { border-color: var(--gold); background: rgba(201,151,46,0.1); }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+
+  .footer-col ul li a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 300; }
+
+  .payment-row { display: flex; gap: 8px; }
+
+  .pay-pill {
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--dark);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+    z-index: 9997;
+    max-width: 320px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; flex-shrink: 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero h1 { font-size: 52px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 1.5rem; }
+    .hero-right { display: none; }
+    .hero h1 { font-size: 44px; }
+    .featured-banner { grid-template-columns: 1fr; margin: 0 1rem; padding: 2.5rem; }
+    .featured-img { height: 220px; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .testi-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .order-btn { display: none; }
+    .newsletter { margin: 0 1rem 3rem; padding: 2.5rem 1.5rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    body { cursor: auto; }
+    .cursor, .cursor-follower { display: none; }
+  }
+
+  @media (max-width: 500px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+    .section-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span>🏠 Bepul yetkazib berish — 500 000 so'm dan yuqori</span>
+    <span class="ticker-dot">✦</span>
+    <span>🔧 O'rnatish xizmati mavjud</span>
+    <span class="ticker-dot">✦</span>
+    <span>⚡ Kir yuvish mashinalari — 30% chegirma</span>
+    <span class="ticker-dot">✦</span>
+    <span>📦 14 kun ichida qaytarish kafolati</span>
+    <span class="ticker-dot">✦</span>
+    <span>🏅 Rasmiy kafolat — 2 yil</span>
+    <span class="ticker-dot">✦</span>
+    <span>🏠 Bepul yetkazib berish — 500 000 so'm dan yuqori</span>
+    <span class="ticker-dot">✦</span>
+    <span>🔧 O'rnatish xizmati mavjud</span>
+    <span class="ticker-dot">✦</span>
+    <span>⚡ Kir yuvish mashinalari — 30% chegirma</span>
+    <span class="ticker-dot">✦</span>
+    <span>📦 14 kun ichida qaytarish kafolati</span>
+    <span class="ticker-dot">✦</span>
+    <span>🏅 Rasmiy kafolat — 2 yil</span>
+    <span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">F<em>E</em>RRE</a>
+    <nav>
+      <a href="#">Bosh sahifa</a>
+      <a href="#mahsulotlar">Mahsulotlar</a>
+      <a href="#aksiya">Aksiyalar</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openCart()">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6zm0 0M3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="order-btn" onclick="showToast('Tez kunda ishga tushadi!')">Buyurtma</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Yangi kolleksiya 2026</div>
+    <h1>Uyingizni <span class="italic">yangilang</span></h1>
+    <p class="hero-desc">Eng sifatli maishiy texnikalar — kir yuvish mashinalari, konditsionerlar, plitalar va boshqalar. Hamma narsa bir joyda.</p>
+    <div class="hero-actions">
+      <a href="#mahsulotlar" class="btn-gold">Xarid qilish →</a>
+      <a href="#kategoriyalar" class="btn-text">
+        Kategoriyalar
+        <span class="arrow-circle">
+          <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">100+</span><span class="stat-l">Mahsulotlar</span></div>
+      <div class="stat"><span class="stat-n">1 000+</span><span class="stat-l">Mamnun mijozlar</span></div>
+      <div class="stat"><span class="stat-n">5 yil</span><span class="stat-l">Bozorda</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-main">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=680&q=80" alt="Zamonaviy kir yuvish mashinasi" loading="lazy">
+    </div>
+    <div class="hero-img-small">
+      <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=440&q=80" alt="Konditsioner" loading="lazy">
+    </div>
+    <div class="hero-float-badge">
+      <div class="badge-icon">🏆</div>
+      <div class="badge-info">
+        <div class="badge-title">Yilning eng yaxshisi</div>
+        <div class="badge-sub">2025 mukofoti</div>
+      </div>
+    </div>
+    <div class="hero-float-badge2">✦ O'rnatish bepul</div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="kategoriyalar" style="padding-top: 0;">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Assortiment</div>
+      <h2 class="section-title">Kategoriyalar</h2>
+    </div>
+  </div>
+  <div class="cat-strip">
+    <a href="#" class="cat-pill active">
+      <span class="cat-pill-icon">🫧</span> Kir yuvish
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">📺</span> Televizorlar
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">🔥</span> Gaz plitalar
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">❄️</span> Konditsionerlar
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">🌀</span> Changyutgichlar
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">💨</span> Dudboronlar
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">🧊</span> Muzlatgichlar
+    </a>
+    <a href="#" class="cat-pill">
+      <span class="cat-pill-icon">🍽️</span> Idish yuvgichlar
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="mahsulotlar" style="padding-top: 1rem;">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Eng yaxshilar</div>
+      <h2 class="section-title">Mashhur mahsulotlar</h2>
+    </div>
+    <a class="view-all">Hammasini ko'rish →</a>
+  </div>
+  <div class="products-grid">
+
+    <!-- KIR YUVISH MASHINASI 1 -->
+    <div class="prod-card" onclick="">
+      <div class="prod-card-img">
+        <span class="prod-tag top">Top sotuv</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?w=500&q=80" alt="Samsung kir yuvish mashinasi" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Samsung</div>
+        <div class="prod-name">WW90T634DLE Kir yuvish mashinasi 9 kg</div>
+        <div class="prod-stars">
+          <span class="star">★★★★★</span>
+          <span class="prod-reviews">(248 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <span class="prod-old">3 800 000 so'm</span>
+            <div class="prod-price">3 200 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('Samsung kir yuvish mashinasi')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELEVIZOR -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag new">Yangi</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500&q=80" alt="LG OLED TV" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">LG</div>
+        <div class="prod-name">OLED55C4 55" 4K Smart TV OLED</div>
+        <div class="prod-stars">
+          <span class="star">★★★★★</span>
+          <span class="prod-reviews">(192 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <div class="prod-price">10 500 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('LG OLED TV 55')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAZ PLITA -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag sale">−20%</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Gaz plita" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Bosch</div>
+        <div class="prod-name">HGA947255M Gaz plita 5 yoqilg'ich</div>
+        <div class="prod-stars">
+          <span class="star">★★★★☆</span>
+          <span class="prod-reviews">(87 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <span class="prod-old">4 200 000 so'm</span>
+            <div class="prod-price">3 360 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('Bosch gaz plita')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KONDITSIONER -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag top">Top</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80" alt="Konditsioner" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Daikin</div>
+        <div class="prod-name">FTXC35D Inverter Konditsioner 12000 BTU</div>
+        <div class="prod-stars">
+          <span class="star">★★★★★</span>
+          <span class="prod-reviews">(315 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <div class="prod-price">5 800 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('Daikin konditsioner')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANGYUTGICH -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag new">Yangi</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="/images/original.webp" alt="Changyutgich" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Dyson</div>
+        <div class="prod-name">Ferre VC-1108C  changyutgich</div>
+        <div class="prod-stars">
+          <span class="star">★★★★★</span>
+          <span class="prod-reviews">(421 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <div class="prod-price">7 900 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('Dyson V15')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DUDBORON -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag sale">−15%</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=500&q=80" alt="Oshxona" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Elica</div>
+        <div class="prod-name">EDGAR IX/A/60 Inox Dudboron 60 sm</div>
+        <div class="prod-stars">
+          <span class="star">★★★★☆</span>
+          <span class="prod-reviews">(63 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <span class="prod-old">1 800 000 so'm</span>
+            <div class="prod-price">1 530 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('Elica dudboron')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KIR YUVISH MASHINASI 2 -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag top">Premium</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500&q=80" alt="Kir yuvish mashinasi" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Miele</div>
+        <div class="prod-name">WCG660 TDos 9 kg Premium kir yuvgich</div>
+        <div class="prod-stars">
+          <span class="star">★★★★★</span>
+          <span class="prod-reviews">(156 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <div class="prod-price">12 400 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('Miele WCG660')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUZLATGICH -->
+    <div class="prod-card">
+      <div class="prod-card-img">
+        <span class="prod-tag new">Yangi</span>
+        <button class="prod-wish" onclick="event.stopPropagation()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500&q=80" alt="Muzlatgich" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">LG</div>
+        <div class="prod-name">GBB92STACP Side-by-Side muzlatgich</div>
+        <div class="prod-stars">
+          <span class="star">★★★★★</span>
+          <span class="prod-reviews">(274 ta sharh)</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            <div class="prod-price">14 200 000</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('LG Side-by-Side')">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<div class="featured-banner" id="aksiya">
+  <div>
+    <span class="featured-tag">Maxsus taklif</span>
+    <h2>Yozgi aksiya — konditsionerlar!</h2>
+    <p>Daikin, Samsung, LG konditsionerlariga 25% gacha chegirma. O'rnatish xizmati bepul. Faqat iyun oyi davomida.</p>
+    <a href="#mahsulotlar" class="btn-gold">Aksiyani ko'rish →</a>
+  </div>
+  <div class="featured-img">
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=700&q=80" alt="Konditsioner o'rnatish" loading="lazy">
+    <div class="featured-discount">
+      <span>−25%</span>
+      <span>CHEGIRMA</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="section-head" style="margin-bottom: 2rem;">
+    <div>
+      <div class="section-label">Nima uchun biz?</div>
+      <h2 class="section-title">Bizning afzalliklarimiz</h2>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Bepul yetkazib berish</div>
+      <div class="why-desc">500 000 so'mdan yuqori barcha buyurtmalarga Toshkent bo'ylab bepul yetkazib berish</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔧</div>
+      <div class="why-title">Professional o'rnatish</div>
+      <div class="why-desc">Sertifikatlangan ustalar tomonidan uyingizda o'rnatish va ulanish xizmati</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">2 yil kafolat</div>
+      <div class="why-desc">Barcha mahsulotlarga rasmiy ishlab chiqaruvchi kafolati taqdim etiladi</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">↩️</div>
+      <div class="why-title">14 kun qaytarish</div>
+      <div class="why-desc">Mahsulot kutganingizday bo'lmasa, 14 kun ichida hech qanday muammosiz qaytaring</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Mijozlar fikri</div>
+      <h2 class="section-title">Ular nima deydi?</h2>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Samsung kir yuvish mashinasi sotib oldim, yetkazib berish juda tez bo'ldi. O'rnatishni ham o'zlari qilishdi. Mashinaning o'zi zo'r — jim ishlaydi, kiyimlar yangiday chiqadi."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">N</div>
+        <div>
+          <div class="testi-name">Nodira Yusupova</div>
+          <div class="testi-loc">Toshkent, Yunusobod</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Daikin konditsioner oldim, yozda juda qo'l keldi. Narxi ham boshqa joylarga qaraganda ancha arzon edi. Ustalar professional, tartibli o'rnatishdi. Tavsiya qilaman!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">J</div>
+        <div>
+          <div class="testi-name">Jasur Toshmatov</div>
+          <div class="testi-loc">Toshkent, Chilonzor</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"LG televizor buyurtma qildim. Ertasi kuni yetkazib berishdi — bu kutilmagan tezlik edi. Sifat a'lo darajada, narxi ham mos. CASA — ishonchli do'kon!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">Malika Rахimova</div>
+          <div class="testi-loc">Toshkent, Mirzo Ulug'bek</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="aloqa">
+  <h2>Yangiliklar & aksiyalar</h2>
+  <p>Haftalik chegirmalardan birinchi bo'lib xabardor bo'ling</p>
+  <div class="nl-form">
+    <input type="email" placeholder="email@manzil.uz" id="emailInput">
+    <button onclick="subscribe()">Obuna bo'lish</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-area">F<em>E</em>RRE</div>
+        <p class="footer-desc">O'zbekistondagi eng ishonchli maishiy texnika do'koni. 2012 yildan buyon sifat va xizmat kafolati bilan.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/ferre.dealer/" class="social-link">📘</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">💬</a>
+          <a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Mahsulotlar</h4>
+        <ul>
+          <li><a href="#">Kir yuvish mashinalari</a></li>
+          <li><a href="#">Televizorlar</a></li>
+          <li><a href="#">Gaz plitalar</a></li>
+          <li><a href="#">Konditsionerlar</a></li>
+          <li><a href="#">Changyutgichlar</a></li>
+          <li><a href="#">Dudboronlar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kompaniya</h4>
+        <ul>
+          <li><a href="#">Biz haqimizda</a></li>
+          <li><a href="#">Yangiliklar</a></li>
+          <li><a href="#">Hamkorlik</a></li>
+          <li><a href="#">Ish o'rinlari</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Aloqa</h4>
+        <ul>
+          <li><a href="#">📞 +998 33 334 44 30</a></li>
+          <li><a href="#">📱 +998 33 334 44 30</a></li>
+          <li><a href="#">✉️ info@ferre.uz</a></li>
+          <li><a href="https://go.2gis.com/Wctnd">📍 Toshkent, Malika bozor B5 do'kon</a></li>
+          <li><a href="#">🕐 9:00 — 21:00 har kuni</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FERRE Maishiy Texnika. Barcha huquqlar himoyalangan.</p>
+      <div class="payment-row">
+        <span class="pay-pill">UZCARD</span>
+        <span class="pay-pill">HUMO</span>
+        <span class="pay-pill">VISA</span>
+        <span class="pay-pill">Payme</span>
+        <span class="pay-pill">Click</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-dot"></span>
+  <span id="toastMsg">Savatchaga qo'shildi!</span>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  document.querySelectorAll('a, button, .prod-card, .cat-pill').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+    });
+  });
+
+  // Cart
+  let cartCount = 0;
+
+  function addToCart(name) {
+    cartCount++;
+    const badge = document.getElementById('cartBadge');
+    badge.textContent = cartCount;
+    badge.style.display = 'flex';
+    showToast(name + ' savatchaga qo\'shildi!');
+  }
+
+  function openCart() {
+    if (cartCount === 0) {
+      showToast('Savatcha hali bo\'sh');
+    } else {
+      showToast(cartCount + ' ta mahsulot savatchada');
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function subscribe() {
+    const val = document.getElementById('emailInput').value;
+    if (val.includes('@')) {
+      showToast('✓ Muvaffaqiyatli obuna bo\'ldingiz!');
+      document.getElementById('emailInput').value = '';
+    } else {
+      showToast('Iltimos, to\'g\'ri email kiriting');
+    }
+  }
+
+  // Category pills
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Wishlist
+  document.querySelectorAll('.prod-wish').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const svg = this.querySelector('svg path');
+      if (svg.style.fill === 'var(--rust, #c4501a)') {
+        svg.style.fill = 'none';
+        svg.style.stroke = 'var(--dark)';
+        showToast('Sevimlilardan o\'chirildi');
+      } else {
+        svg.style.fill = 'var(--rust, #c4501a)';
+        svg.style.stroke = 'var(--rust, #c4501a)';
+        showToast('❤️ Sevimlilaringizga qo\'shildi!');
+      }
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const id = this.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
